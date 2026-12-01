@@ -1,0 +1,39 @@
+---
+import { experience } from "../data/experience";
+---
+
+<section class="section" id="experiencia">
+  <div class="container">
+    <h2 class="section-title"><span class="prompt">$</span> git log --career</h2>
+
+    <ol class="timeline">
+      {experience.map((e) => (
+        <li class="entry">
+          <p class="period muted">{e.period}</p>
+          <div class="body">
+            <h3>
+              {e.role} <span class="muted">@</span> <span class="accent">{e.company}</span>
+              {e.current && <span class="badge">HEAD</span>}
+            </h3>
+            <p>{e.description}</p>
+            <ul class="tags">{e.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px dashed var(--border); display: grid; gap: 2.5rem; }
+  .entry { position: relative; display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
+  .entry::before {
+    content: ""; position: absolute; left: calc(-1.5rem - 5px); top: 0.55rem;
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  }
+  .period { font-size: 0.85rem; padding-top: 0.15rem; }
+  .body { display: grid; gap: 0.75rem; }
+  h3 { font-size: 1.1rem; }
+  .badge { margin-left: 0.6rem; font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--accent); color: var(--accent-ink); vertical-align: middle; }
+  @media (max-width: 720px) { .entry { grid-template-columns: 1fr; gap: 0.4rem; } }
+</style>

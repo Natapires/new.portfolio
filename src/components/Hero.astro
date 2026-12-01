@@ -1,0 +1,62 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section class="section hero" id="inicio">
+  <div class="container grid">
+    <div class="terminal" role="img" aria-label={`Terminal exibindo: ${profile.name}, ${profile.role}`}>
+      <div class="titlebar" aria-hidden="true">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title">{profile.handle}@portfolio: ~</span>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <p><span class="accent">$</span> whoami</p>
+        <h1 class="name">{profile.name}</h1>
+        <p><span class="accent">$</span> cat role.txt</p>
+        <p class="role"><span id="typed" data-words={JSON.stringify([
+          profile.role, "Analista técnico Protheus", "Dev web freelance", "Aprendiz de .NET",
+        ])}>{profile.role}</span><span class="caret">▌</span></p>
+      </div>
+    </div>
+
+    <div class="copy">
+      <p class="status"><span class="pulse"></span> aberto a projetos freelance</p>
+      <p class="intro">{profile.intro}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projetos">ver projetos →</a>
+        <a class="btn btn-ghost" href={`mailto:${profile.email}`}>falar comigo</a>
+      </div>
+      <p class="socials">
+        <a href={profile.github} target="_blank" rel="noreferrer">github ↗</a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin ↗</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(3rem, 8vw, 6rem); }
+  .grid { display: grid; gap: 2.5rem; grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .terminal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px -25px var(--accent); }
+  .titlebar { display: flex; align-items: center; gap: 0.45rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); }
+  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .title { margin-left: 0.75rem; font-size: 0.78rem; color: var(--muted); }
+  .screen { padding: 1.5rem 1.25rem 2rem; display: grid; gap: 0.35rem; }
+  .name { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; margin-block: 0.25rem 1rem; }
+  .role { font-size: 1.1rem; color: var(--warn); min-height: 1.7em; }
+  .caret { color: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .copy { display: grid; gap: 1.4rem; }
+  .status { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--accent); font-size: 0.85rem; }
+  .pulse { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+  .intro { color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .socials { display: flex; gap: 1.25rem; color: var(--muted); }
+  .socials a { text-decoration: none; }
+  .socials a:hover { color: var(--accent); }
+
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+</style>

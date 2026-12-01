@@ -1,0 +1,28 @@
+---
+import { profile } from "../data/profile";
+const message = encodeURIComponent("Olá, Natã! Vi seu portfólio e gostaria de conversar sobre um projeto.");
+---
+
+<section class="section" id="contato">
+  <div class="container">
+    <h2 class="section-title"><span class="prompt">$</span> ./contato.sh</h2>
+    <div class="box">
+      <p class="lead">Vamos tirar uma boa ideia do papel?</p>
+      <p class="muted">
+        Estou aberto a projetos freelance e a conversas sobre oportunidades em desenvolvimento de software.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>enviar e-mail</a>
+        <a class="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">linkedin ↗</a>
+        <a class="btn btn-ghost" href={`https://wa.me/${profile.whatsapp}?text=${message}`} target="_blank" rel="noreferrer">whatsapp ↗</a>
+        <a class="btn btn-ghost" href={profile.resume} download>currículo ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem; }
+  .lead { font-size: clamp(1.3rem, 3.5vw, 1.9rem); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+</style>
