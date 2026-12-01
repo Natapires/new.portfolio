@@ -28,31 +28,22 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setMenu(false);
 });
 
-// ---------- Efeito de digitação ----------
-const typed = document.getElementById("typed");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// ---------- Animação de entrada ao rolar ----------
+const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
 
-if (typed && !reduceMotion) {
-  const words: string[] = JSON.parse(typed.dataset.words ?? "[]");
-  let wordIndex = 0;
-  let charIndex = words[0]?.length ?? 0;
-  let deleting = true; // começa apagando a primeira palavra já exibida
-
-  const tick = () => {
-    const word = words[wordIndex];
-    charIndex += deleting ? -1 : 1;
-    typed.textContent = word.slice(0, charIndex);
-
-    let delay = deleting ? 40 : 80;
-    if (!deleting && charIndex === word.length) {
-      deleting = true;
-      delay = 1800; // pausa com a palavra completa
-    } else if (deleting && charIndex === 0) {
-      deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      delay = 300;
-    }
-    setTimeout(tick, delay);
-  };
-  setTimeout(tick, 2200);
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target); // anima só na primeira vez
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  revealItems.forEach((el) => observer.observe(el));
+} else {
+  revealItems.forEach((el) => el.classList.add("is-visible"));
 }

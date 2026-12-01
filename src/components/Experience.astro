@@ -2,20 +2,24 @@
 import { experience } from "../data/experience";
 ---
 
-<section class="section" id="experiencia">
+<section class="section alt" id="experiencia">
   <div class="container">
-    <h2 class="section-title"><span class="prompt">$</span> git log --career</h2>
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Experiência</p>
+      <h2>Aprendizado na prática, com desafios reais.</h2>
+    </div>
 
-    <ol class="timeline">
+    <ol class="list">
       {experience.map((e) => (
-        <li class="entry">
-          <p class="period muted">{e.period}</p>
+        <li class:list={["entry", { current: e.current }]} data-reveal>
+          <div class="meta">
+            <p class="period">{e.period}</p>
+            {e.current && <span class="badge">Atual</span>}
+          </div>
           <div class="body">
-            <h3>
-              {e.role} <span class="muted">@</span> <span class="accent">{e.company}</span>
-              {e.current && <span class="badge">HEAD</span>}
-            </h3>
-            <p>{e.description}</p>
+            <h3>{e.role}</h3>
+            <p class="company">{e.company}</p>
+            <p class="desc">{e.description}</p>
             <ul class="tags">{e.tags.map((t) => <li>{t}</li>)}</ul>
           </div>
         </li>
@@ -25,15 +29,18 @@ import { experience } from "../data/experience";
 </section>
 
 <style>
-  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px dashed var(--border); display: grid; gap: 2.5rem; }
-  .entry { position: relative; display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; }
-  .entry::before {
-    content: ""; position: absolute; left: calc(-1.5rem - 5px); top: 0.55rem;
-    width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
-  }
-  .period { font-size: 0.85rem; padding-top: 0.15rem; }
-  .body { display: grid; gap: 0.75rem; }
-  h3 { font-size: 1.1rem; }
-  .badge { margin-left: 0.6rem; font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--accent); color: var(--accent-ink); vertical-align: middle; }
-  @media (max-width: 720px) { .entry { grid-template-columns: 1fr; gap: 0.4rem; } }
+  .alt { background: var(--bg-soft); border-block: 1px solid var(--border); }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .entry { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding: 1.75rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .entry.current { border-color: var(--accent); box-shadow: 0 20px 50px -35px var(--accent); }
+  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .period { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .badge { font-family: var(--mono); font-size: 0.7rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+  .body { display: grid; gap: 0.6rem; }
+  h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .company { color: var(--accent); font-weight: 500; }
+  .desc { color: var(--muted); }
+  .tags { margin-top: 0.4rem; }
+  @media (max-width: 720px) { .entry { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.4rem; } .meta { flex-direction: row; align-items: center; } }
 </style>
