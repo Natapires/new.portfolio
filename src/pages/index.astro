@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Experience from "../components/Experience.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import { profile } from "../data/profile";
+---
+
+<Layout
+  title={`${profile.name} — ${profile.role}`}
+  description="Portfólio de Natã Pires, desenvolvedor de software com atuação em Protheus, AdvPL e projetos web."
+>
+  <Hero />
+  <About />
+  <Experience />
+  <Projects />
+  <Contact />
+</Layout>
+
+<script>
+  import "../scripts/main.ts";
+</script>
